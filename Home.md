@@ -34,7 +34,7 @@ namespace ConsoleApplication1 {
             Console.WriteLine(content);
 
             IRestResponse<User> response = _client.Execute<User>(request); // Automatically deserializes the response into a typed object. (see https://github.com/restsharp/RestSharp/wiki/Deserialization for more information)
-            request.JsonSerializer = new Utils.JsonSerializer(); // Helps deserialize response as indicated by [RestSharp.Serializers.SerializeAs(Name = "something")]
+            request.JsonSerializer = new Utils.JsonSerializer(); // Helps deserialize response as indicated by [RestSharp.Serializers.SerializeAs(Name = "something")]. This helper class can be found here: https://github.com/restsharp/RestSharp/blob/86b31f9adf049d7fb821de8279154f41a17b36f7/RestSharp/Serializers/JsonSerializer.cs
             var user = response.Data;
 
             Console.WriteLine($"\nLogin={user.Login}, Name={user.Name}, Id={user.Id}, AvatarUrl={user.AvatarUrl}");
