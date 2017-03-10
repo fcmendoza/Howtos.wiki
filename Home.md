@@ -70,6 +70,7 @@ public class User {
 
 Result:
 
+![image](https://cloud.githubusercontent.com/assets/904058/23810253/a56ad07e-0585-11e7-8cd9-3bcac7b5a8cb.png)
 
 ---
 
