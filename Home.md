@@ -50,7 +50,7 @@ Note in the `User` class below how we're using `[RestSharp.Serializers.Serialize
 ```csharp
 public class User {
     // Thanks to JsonSerializer(); and Newtonsoft.Json (aka JSON.NET) we can 
-    // deserialize the lowercase and underscored properties in the response as Pascal Case (C#'s coding style)
+    // deserialize the lowercased and underscored properties in the response as Pascal Case (C#'s coding style)
     [RestSharp.Serializers.SerializeAs(Name = "login")] 
     public string Login { get; set; }
 
