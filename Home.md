@@ -45,6 +45,29 @@ namespace ConsoleApplication1 {
 }
 ```
 
+Note in the `User` class below how we're using `[RestSharp.Serializers.SerializeAs()]` to specify how we want to deserialize the response properties:
+
+```csharp
+public class User {
+    // Thanks to JsonSerializer(); and Newtonsoft.Json (aka JSON.NET) we can 
+    // deserialize the lowercase and underscored properties in the response as Pascal Case (C#'s coding style)
+    [RestSharp.Serializers.SerializeAs(Name = "login")] 
+    public string Login { get; set; }
+
+    [RestSharp.Serializers.SerializeAs(Name = "id")]
+    public int Id { get; set; }
+
+    [RestSharp.Serializers.SerializeAs(Name = "avatar_url")]
+    public string AvatarUrl { get; set; }
+
+    [RestSharp.Serializers.SerializeAs(Name = "name")]
+    public string Name { get; set; }
+
+    ...
+ 
+}
+```
+
 ---
 
 Resources used:
