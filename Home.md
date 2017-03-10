@@ -68,6 +68,9 @@ public class User {
 }
 ```
 
+Result:
+
+
 ---
 
 Resources used:
