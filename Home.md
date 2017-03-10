@@ -3,6 +3,24 @@ Welcome to the Howtos wiki!
 ### RestSharp + Json.NET
 How to use RestSharp in combination with Newtonsoft.Json (aka JSON.NET)
 
+#### UPDATE:
+
+We don't have to use Newtonsoft.Json to deserialize custom properties via `[RestSharp.Serializers.SerializeAs()] `. It can be all done by RestSharp as follows (so, no need to use a custom `JsonSerializer` and we can just use the one that come out of the box with RestSharp):
+
+```csharp
+...
+IRestResponse<User> response = _client.Execute<User>(request); // Automatically deserializes the response into a typed object. (see https://github.com/restsharp/RestSharp/wiki/Deserialization for more information)
+request.JsonSerializer = new RestSharp.Serializers.JsonSerializer();
+var user = response.Data;
+...
+```
+
+---
+
+To consume REST services in .NET we can use RestSharp to perform requests to such API services. We can optionally use Newtonsoft.Json (aka JSON.NET) to helps us with the serialization/deserialization process.
+
+First install the following Nuget packages in your project:
+
 ```
 PM> Install-Package RestSharp
 ```
