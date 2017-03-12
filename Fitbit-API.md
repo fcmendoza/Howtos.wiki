@@ -1,0 +1,20 @@
+## Fitbit Api
+
+The Authentication Code url looks something like this (the url has been changed so it's easier to read):
+
+```
+https://www.fitbit.com/oauth2/authorize?response_type=code
+	&client_id=22942C
+	&redirect_uri=http://example.com/fitbit_auth
+	&scope=activity+nutrition+heartrate+location+nutrition+profile+settings+sleep+social+weight
+```
+
+Sample real (at the time of writing) request to get the Authentication Code:
+
+```
+https://www.fitbit.com/oauth2/authorize?response_type=code&client_id=228CJ8&redirect_uri=https%3A%2F%2Ffitbitfunctionsapp.azurewebsites.net%2Fapi%2FHttpTriggerCSharp1%3Fcode%3DLuvqkWc8OKsA3igutQP3GCha1oRN2Y5ASqgG1PaXwtXYHhyQvLZ6Cg%3D%3D&scope=activity%20nutrition%20heartrate%20location%20nutrition%20profile%20settings%20sleep%20social%20weight
+```
+You can use that in a browser and will get something like the following:
+
+![image](https://cloud.githubusercontent.com/assets/904058/23828077/5ceb63fe-067a-11e7-9c0a-7647e9666d00.png)
+
