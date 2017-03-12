@@ -127,3 +127,50 @@ CF-RAY: 33e88e06a9446db4-SJC
 	"success": false
 }
 ```
+
+#### Request:
+
+```
+POST https://api.fitbit.com/oauth2/token HTTP/1.1
+Authorization: Basic MjI4Q0o4OjVjNGM5ZTU5OWI4MzdhMzgwNDA3OTNjNTNmMTY3MzE9
+Accept: application/json, application/xml, text/json, text/x-json, text/javascript, text/xml
+User-Agent: RestSharp/105.2.3.0
+Content-Type: application/x-www-form-urlencoded
+Host: api.fitbit.com
+Content-Length: 103
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+
+grant_type=refresh_token&refresh_token=226abf2f1ceeb55855350d19ac2c68e48e4241980849125ff9876e86bf32b667
+```
+
+#### Response
+
+```
+HTTP/1.1 200 OK
+Date: Sun, 12 Mar 2017 18:22:43 GMT
+Content-Type: application/json;charset=UTF-8
+Connection: keep-alive
+Cache-control: no-cache, private
+Content-Language: en-US
+Vary: Accept-Encoding
+X-Frame-Options: SAMEORIGIN
+Server: cloudflare-nginx
+CF-RAY: 33e8c7d07f43288e-SJC
+Content-Length: 520
+
+{"access_token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyODdOTlciLCJhdWQiOiIyMjhDSjgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJyc29jIHJzZXQgcmFjdCBybG9jIHJ3ZWkgcmhyIHJwcm8gcm51dCByc2xlIiwiZXhwIjoxNDg5MzcxNzYzLCJpYXQiOjE0ODkzNDI5NjN9.wYbDeL8OLX-l9nUktzKqxQumkLM_f7wofkV7Ng1HxfY","expires_in":28800,"refresh_token":"41f84ccd9c3c9aa3fe336dbc6db49fb38c372260f4ef8599b241eaed756186c1","scope":"weight sleep social location heartrate profile settings nutrition activity","token_type":"Bearer","user_id":"287NNW"}
+```
+
+I.e.: 
+
+```json
+{
+	"access_token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyODdOTlciLCJhdWQiOiIyMjhDSjgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJyc29jIHJzZXQgcmFjdCBybG9jIHJ3ZWkgcmhyIHJwcm8gcm51dCByc2xlIiwiZXhwIjoxNDg5MzcxNzYzLCJpYXQiOjE0ODkzNDI5NjN9.wYbDeL8OLX-l9nUktzKqxQumkLM_f7wofkV7Ng1HxfY",
+	"expires_in": 28800,
+	"refresh_token": "41f84ccd9c3c9aa3fe336dbc6db49fb38c372260f4ef8599b241eaed756186c1",
+	"scope": "weight sleep social location heartrate profile settings nutrition activity",
+	"token_type": "Bearer",
+	"user_id": "287NNW"
+}
+```
