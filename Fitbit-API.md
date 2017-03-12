@@ -1,4 +1,6 @@
-The Authentication Code url looks something like this (the url has been changed so it's easier to read):
+## Authorization Process
+
+The Authorization Code url looks something like this (url has been changed so it's easier to read):
 
 ```
 https://www.fitbit.com/oauth2/authorize?response_type=code
@@ -7,7 +9,7 @@ https://www.fitbit.com/oauth2/authorize?response_type=code
 	&scope=activity+nutrition+heartrate+location+nutrition+profile+settings+sleep+social+weight
 ```
 
-Sample real (at the time of writing) request to get the Authentication Code:
+This is a sample real (at the time of writing) request to get the Authentication Code:
 
 ```
 https://www.fitbit.com/oauth2/authorize?response_type=code&client_id=228CJ8&redirect_uri=https%3A%2F%2Ffitbitfunctionsapp.azurewebsites.net%2Fapi%2FHttpTriggerCSharp1%3Fcode%3DLuvqkWc8OKsA3igutQP3GCha1oRN2Y5ASqgG1PaXwtXYHhyQvLZ6Cg%3D%3D&scope=activity%20nutrition%20heartrate%20location%20nutrition%20profile%20settings%20sleep%20social%20weight
@@ -25,7 +27,7 @@ https://fitbitfunctionsapp.azurewebsites.net/api/HttpTriggerCSharp1?code=LuvqkWc
 ![image](https://cloud.githubusercontent.com/assets/904058/23828219/02a5b326-0680-11e7-9d9a-c11e60c00fcd.png)
 
 
-### Access Token Request
+## Access Token Request
 
 ```
 POST https://api.fitbit.com/oauth2/token 
@@ -101,38 +103,9 @@ CF-RAY: 33e30b25bd8e6bc8-SJC
 0
 ```
 
-### Retrieve food information by Id
+## Refresh Access Token
 
-```
-GET https://api.fitbit.com/1/foods/714679952.json HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyODdOTlciLCJhdWQiOiIyMjhDSjgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJyc29jIHJzZXQgcmFjdCBybG9jIHJ3ZWkgcmhyIHJwcm8gcm51dCByc2xlIiwiZXhwIjoxNDg5MzEwNzQwLCJpYXQiOjE0ODkyODE5NDB9.jIwqe3oQkzkVEAZPiqPP0r6n9bR3x1k_x7Bs2NGfpQs
-Host: api.fitbit.com
-```
-
-#### Response
-
-```
-HTTP/1.1 200 OK
-Date: Sun, 12 Mar 2017 01:53:44 GMT
-Content-Type: application/json;charset=UTF-8
-Connection: keep-alive
-Cache-control: no-cache, private
-Content-Language: en
-Vary: Accept-Encoding
-Fitbit-Rate-Limit-Limit: 150
-Fitbit-Rate-Limit-Remaining: 150
-Fitbit-Rate-Limit-Reset: 376
-X-Frame-Options: SAMEORIGIN
-Server: cloudflare-nginx
-CF-RAY: 33e31f1b9b726d12-SJC
-Content-Length: 828
-
-{"food":{"accessLevel":"PRIVATE","brand":"Amazing Grass","calories":110,"creatorEncodedId":"287NNW","defaultServingSize":1,"defaultUnit":{"id":301,"name":"scoop","plural":"scoops"},"foodId":714679952,"isGeneric":false,"name":"Protein Superfood","nutritionalValues":{"biotin":0,"calcium":0,"calories":110,"caloriesFromFat":20,"cholesterol":0,"copper":0,"dietaryFiber":3,"folicAcid":0,"iodine":0,"iron":0,"magnesium":0,"niacin":0,"pantothenicAcid":0,"phosphorus":0,"potassium":190,"protein":20,"riboflavin":0,"saturatedFat":0,"sodium":250,"sugars":0.5,"thiamin":0,"totalCarbohydrate":4,"totalFat":2.5,"transFat":0,"vitaminA":0,"vitaminB12":0,"vitaminB6":0,"vitaminC":0,"vitaminD":0,"vitaminE":0,"zinc":0},"servings":[{"multiplier":1,"servingSize":1,"unit":{"id":301,"name":"scoop","plural":"scoops"},"unitId":301}],"units":[301]}}
-```
-
-### Refresh Access Token
-
-When the token expires we get the following 401 Unauthorized error as a reponse:
+When the token expires we get the following 401 Unauthorized error as a response:
 
 ```
 HTTP/1.1 401 Unauthorized
