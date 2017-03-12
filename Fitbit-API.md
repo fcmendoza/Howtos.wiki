@@ -23,3 +23,14 @@ https://fitbitfunctionsapp.azurewebsites.net/api/HttpTriggerCSharp1?code=LuvqkWc
 ```
 
 ![image](https://cloud.githubusercontent.com/assets/904058/23828136/e83bcb72-067c-11e7-9805-d2538b5ea2f6.png)
+
+
+### Access Token Request
+
+```
+POST https://api.fitbit.com/oauth2/token 
+Authorization: Basic MjI4Q0o4OjVjNGM5ZTU5OWI4MzdhMzgwNDA3OTNjNTNmMTY3MzEx
+Content-Type: application/x-www-form-urlencoded
+
+client_id=228CJ8&grant_type=authorization_code&redirect_uri=https%3A%2F%2Ffitbitfunctionsapp.azurewebsites.net%2Fapi%2FHttpTriggerCSharp1%3Fcode%3DLuvqkWc8OKsA3igutQP3GCha1oRN2Y5ASqgG1PaXwtXYHhyQvLZ6Cg%3D%3D&code=abba52f7d871ee038cdbc9ec0a4112690c3c9999
+```
