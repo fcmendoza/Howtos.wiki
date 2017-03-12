@@ -22,7 +22,7 @@ After clicking `Allow` on that page Fitbit will call (will perform a GET request
 https://fitbitfunctionsapp.azurewebsites.net/api/HttpTriggerCSharp1?code=LuvqkWc8OKsA3igutQP3GCha1oRN2Y5ASqgG1PaXwtXYHhyQvLZ6Cg==&code=abba52f7d871ee038cdbc9ec0a4112690c3c9999#_=_
 ```
 
-![image](https://cloud.githubusercontent.com/assets/904058/23828136/e83bcb72-067c-11e7-9805-d2538b5ea2f6.png)
+![image](https://cloud.githubusercontent.com/assets/904058/23828219/02a5b326-0680-11e7-9d9a-c11e60c00fcd.png)
 
 
 ### Access Token Request
@@ -33,4 +33,37 @@ Authorization: Basic MjI4Q0o4OjVjNGM5ZTU5OWI4MzdhMzgwNDA3OTNjNTNmMTY3MzEx
 Content-Type: application/x-www-form-urlencoded
 
 client_id=228CJ8&grant_type=authorization_code&redirect_uri=https%3A%2F%2Ffitbitfunctionsapp.azurewebsites.net%2Fapi%2FHttpTriggerCSharp1%3Fcode%3DLuvqkWc8OKsA3igutQP3GCha1oRN2Y5ASqgG1PaXwtXYHhyQvLZ6Cg%3D%3D&code=abba52f7d871ee038cdbc9ec0a4112690c3c9999
+```
+
+#### Response:
+
+```
+HTTP/1.1 200 OK
+Date: Sun, 12 Mar 2017 01:25:40 GMT
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-control: no-cache, private
+Content-Language: en-US
+Vary: Accept-Encoding
+X-Frame-Options: SAMEORIGIN
+Server: cloudflare-nginx
+CF-RAY: 33e2f5fdbb006e5c-SJC
+
+208
+{"access_token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyODdOTlciLCJhdWQiOiIyMjhDSjgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJyc29jIHJzZXQgcmFjdCBybG9jIHJ3ZWkgcmhyIHJwcm8gcm51dCByc2xlIiwiZXhwIjoxNDg5MzEwNzQwLCJpYXQiOjE0ODkyODE5NDB9.jIwqe3oQkzkVEAZPiqPP0r6n9bR3x1k_x7Bs2NGfpQs","expires_in":28800,"refresh_token":"226abf2f1ceeb55855350d19ac2c68e48e4241980849125ff9876e86bf32b667","scope":"profile social location settings weight sleep activity heartrate nutrition","token_type":"Bearer","user_id":"287NNW"}
+0
+```
+
+More readable:
+
+```json
+{
+	"access_token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyODdOTlciLCJhdWQiOiIyMjhDSjgiLCJpc3MiOiJGaXRiaXQiLCJ0eXAiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZXMiOiJyc29jIHJzZXQgcmFjdCBybG9jIHJ3ZWkgcmhyIHJwcm8gcm51dCByc2xlIiwiZXhwIjoxNDg5MzEwNzQwLCJpYXQiOjE0ODkyODE5NDB9.jIwqe3oQkzkVEAZPiqPP0r6n9bR3x1k_x7Bs2NGfpQs",
+	"expires_in": 28800,
+	"refresh_token": "226abf2f1ceeb55855350d19ac2c68e48e4241980849125ff9876e86bf32b667",
+	"scope": "profile social location settings weight sleep activity heartrate nutrition",
+	"token_type": "Bearer",
+	"user_id": "287NNW"
+}
 ```
