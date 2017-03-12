@@ -1,5 +1,3 @@
-## Fitbit Api
-
 The Authentication Code url looks something like this (the url has been changed so it's easier to read):
 
 ```
