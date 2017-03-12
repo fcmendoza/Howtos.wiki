@@ -16,3 +16,10 @@ You can use that in a browser and will get something like the following:
 
 ![image](https://cloud.githubusercontent.com/assets/904058/23828077/5ceb63fe-067a-11e7-9c0a-7647e9666d00.png)
 
+After clicking `Allow` on that page Fitbit will call (will perform a GET request) your `redirect_uri` as shown below:
+
+```
+https://fitbitfunctionsapp.azurewebsites.net/api/HttpTriggerCSharp1?code=LuvqkWc8OKsA3igutQP3GCha1oRN2Y5ASqgG1PaXwtXYHhyQvLZ6Cg==&code=abba52f7d871ee038cdbc9ec0a4112690c3c9999#_=_
+```
+
+![image](https://cloud.githubusercontent.com/assets/904058/23828136/e83bcb72-067c-11e7-9805-d2538b5ea2f6.png)
