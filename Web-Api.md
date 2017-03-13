@@ -38,7 +38,7 @@ public class FitbitController : ApiController {
 }
 ```
 
-The following requests will work each matching the 3 methods below respectively. Note how the first and third request below look similar except that the first one has `api` as part of the Url.
+The following requests will work each matching the 3 methods below respectively. Note how the first and third requests below look similar except that the first one has `api` as part of the Url.
 
 ```
 GET http://localhost:58949/api/fitbit/summaries?from=2017-03-01&to=2017-03-13 HTTP/1.1
