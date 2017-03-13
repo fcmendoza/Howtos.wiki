@@ -1,3 +1,5 @@
+The following come from Fitbit's public API at https://dev.fitbit.com/docs/oauth2
+
 ## Authorization Process
 
 The Authorization Code url looks something like this (url has been changed so it's easier to read):
