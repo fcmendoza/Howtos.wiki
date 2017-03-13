@@ -1,4 +1,9 @@
-The following come from Fitbit's public API at https://dev.fitbit.com/docs/oauth2
+In order to able to consume Fitbit's public API we have to follow the following steps (the complete documentation is at https://dev.fitbit.com/docs/oauth2):
+
+1. Your application redirects the user to Fitbit's authorization page. 
+2. Upon user consent, Fitbit redirects the user back to your application's redirect URL with an authorization code as a URL parameter.
+3. Your application exchanges the authorization code for an access token and refresh token. 
+4. Your application stores the access token and refresh token. It will use the access token to make requests to the Fitbit API. It will use the refresh token to obtain a new access token when the access token expires without having to re-prompt the user. 
 
 ## Authorization Process
 
