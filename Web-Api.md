@@ -7,46 +7,33 @@ From: https://docs.microsoft.com/en-us/aspnet/web-api/overview/web-api-routing-a
 ### Example
 
 ```csharp
-public class FitbitController : ApiController
-{
+public class FitbitController : ApiController {
     [HttpGet]
-    public IHttpActionResult Summaries([FromUri]SummaryRequest request)
-    {
-        var summaries = new List<FoodSummary>
-        {
+    public IHttpActionResult Summaries([FromUri]SummaryRequest request) {
+        var summaries = new List<FoodSummary> {
             new FoodSummary { Date = DateTime.Now.Date.AddDays(-5), CaloriesTotal = 1500, ProteinTotal = 80, CarbsTotal = 180 },
             new FoodSummary { Date = DateTime.Now.Date.AddDays(-4), CaloriesTotal = 1700, ProteinTotal = 100, CarbsTotal = 200 },
-            new FoodSummary { Date = DateTime.Now.Date.AddDays(-3), CaloriesTotal = 1750, ProteinTotal = 120, CarbsTotal = 240 },
         };
-
         return Ok(summaries);
     }
 
     [Route("customers/{customerId}/orders")]
     [HttpGet]
-    public IEnumerable<FoodSummary> FindOrdersByCustomer(int customerId)
-    {
-        var summaries = new List<FoodSummary>
-        {
+    public IEnumerable<FoodSummary> FindOrdersByCustomer(int customerId) {
+        var summaries = new List<FoodSummary> {
             new FoodSummary { Date = DateTime.Now.Date.AddDays(-5), CaloriesTotal = 1500, ProteinTotal = 80, CarbsTotal = 180 },
             new FoodSummary { Date = DateTime.Now.Date.AddDays(-4), CaloriesTotal = 1700, ProteinTotal = 100, CarbsTotal = 200 },
-            new FoodSummary { Date = DateTime.Now.Date.AddDays(-3), CaloriesTotal = 1750, ProteinTotal = 120, CarbsTotal = 240 },
         };
-
         return summaries;
     }
 
     [HttpGet, Route("fitbit/summaries")]
-    public IEnumerable<FoodSummary> GetSummaries()
-    {
-        var summaries = new List<FoodSummary>
-        {
+    public IHttpActionResult GetSummaries([FromUri]SummaryRequest request) {
+        var summaries = new List<FoodSummary> {
             new FoodSummary { Date = DateTime.Now.Date.AddDays(-5), CaloriesTotal = 1500, ProteinTotal = 80, CarbsTotal = 180 },
             new FoodSummary { Date = DateTime.Now.Date.AddDays(-4), CaloriesTotal = 1700, ProteinTotal = 100, CarbsTotal = 200 },
-            new FoodSummary { Date = DateTime.Now.Date.AddDays(-3), CaloriesTotal = 1750, ProteinTotal = 120, CarbsTotal = 240 },
         };
-
-        return summaries;
+        return Ok(summaries);
     }
 }
 ```
@@ -56,7 +43,7 @@ This will work the 3 methods above respectively. Note how the first and third re
 ```
 GET http://localhost:58949/api/fitbit/summaries?from=2017-03-01&to=2017-03-13 HTTP/1.1
 GET http://localhost:58949/customers/1/orders HTTP/1.1
-GET http://localhost:58949/fitbit/summaries 
+GET http://localhost:58949/fitbit/summaries?from=2017-03-01&to=2017-03-13 HTTP/1.1
 ```
 
 
