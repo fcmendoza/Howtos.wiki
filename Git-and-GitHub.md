@@ -1,4 +1,4 @@
-To get a remote repository of yours to a local directory
+To get a remote repository of yours to a local directory execute the following:
 
 ```
 git clone https://github.com/fcmendoza/NodeApi.git
