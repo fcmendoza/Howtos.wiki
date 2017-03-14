@@ -1,5 +1,7 @@
 From `New Project -> Online` search for and choose `WebApi 2 Empty Template` from Lee Cheneler
 
+![image](https://cloud.githubusercontent.com/assets/904058/23881577/8e87de7a-0818-11e7-8d2f-073b855cdece.png)
+
 ## Routing
 
 From: https://docs.microsoft.com/en-us/aspnet/web-api/overview/web-api-routing-and-actions/attribute-routing-in-web-api-2
