@@ -47,5 +47,10 @@ GET http://localhost:58949/fitbit/summaries?from=2017-03-01&to=2017-03-13 HTTP/1
 ```
 
 
+--- 
 
+Azure Table Storage
 
+* https://docs.microsoft.com/en-us/azure/storage/storage-dotnet-how-to-use-tables
+* https://docs.microsoft.com/en-us/azure/storage/storage-create-storage-account#create-a-storage-account
+* https://azure.microsoft.com/en-us/services/storage/tables/
