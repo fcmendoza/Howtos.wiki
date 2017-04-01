@@ -87,6 +87,45 @@ Result:
 
 ![image](https://cloud.githubusercontent.com/assets/904058/23810253/a56ad07e-0585-11e7-8cd9-3bcac7b5a8cb.png)
 
+
+## POSTing data 
+
+```csharp
+
+public ServiceClient() {
+            string baseUrl = "https://api.lob.com/v1";
+            _client = new RestClient(baseUrl);
+        }
+
+private void CreateAddress() {
+            var address = new AddressBase {
+                description = "James - Work",
+                name = "James Jameson",
+                company = "Company Inc.",
+                phone = "(510) 249-3651",
+                email = "steve@tesla.com",
+                address_line1 = "7100 Stevenson Blvd",
+                address_line2 = "Office 11",
+                address_city = "Fremont",
+                address_state = "CA",
+                address_zip = "94538",
+                address_country = "US"
+            };
+
+            string url = "addresses";
+
+            var request = new RestRequest(url, Method.POST);
+            request.AddHeader("Authorization", $"Basic {_apiKey}");
+            //request.RequestFormat = DataFormat.Json;
+            //request.AddJsonBody(address);
+            request.AddJsonBody(address);
+
+            var response = _client.Execute<Address>(request);
+
+            Console.WriteLine(response.Content);
+        }
+```
+
 ---
 
 Resources used:
