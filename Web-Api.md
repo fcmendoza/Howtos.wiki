@@ -48,6 +48,29 @@ GET http://localhost:58949/customers/1/orders HTTP/1.1
 GET http://localhost:58949/fitbit/summaries?from=2017-03-01&to=2017-03-13 HTTP/1.1
 ```
 
+Or:
+
+http://nodex.azurewebsites.net/customers/1/orders
+http://nodex.azurewebsites.net/fitbit/summaries
+http://nodex.azurewebsites.net/api/fitbit
+http://nodex.azurewebsites.net/api/fitbit/summaries
+
+## Swagger
+
+Install Swagger using the Package Management Console
+
+```
+PM> Install-Package Swashbuckle
+```
+![image](https://cloud.githubusercontent.com/assets/904058/24776646/8b9f6ba8-1ad6-11e7-97ce-7b27fcec3fb6.png)
+
+Then run the project. In the browser go to `http://localhost:{portnumber}/swagger`. It works out of the box with no additional configuration.
+
+![image](https://cloud.githubusercontent.com/assets/904058/24776696/cdfbfc32-1ad6-11e7-8374-cf8be0ecac6a.png)
+
+For example: http://nodex.azurewebsites.net/swagger
+
+![image](https://cloud.githubusercontent.com/assets/904058/24776799/43895936-1ad7-11e7-9284-537fe4e6a1a3.png)
 
 --- 
 
