@@ -48,12 +48,13 @@ GET http://localhost:58949/customers/1/orders HTTP/1.1
 GET http://localhost:58949/fitbit/summaries?from=2017-03-01&to=2017-03-13 HTTP/1.1
 ```
 
-Or:
+All of the following endpoints will work:
 
-http://nodex.azurewebsites.net/customers/1/orders
-http://nodex.azurewebsites.net/fitbit/summaries
-http://nodex.azurewebsites.net/api/fitbit
-http://nodex.azurewebsites.net/api/fitbit/summaries
+1. http://nodex.azurewebsites.net/customers/1/orders
+2. http://nodex.azurewebsites.net/fitbit/summaries
+3. http://nodex.azurewebsites.net/api/fitbit
+4. http://nodex.azurewebsites.net/api/fitbit/summaries
+5. http://nodex.azurewebsites.net/api/fitbit (this is exactly the same endpoint as #4)
 
 ## Swagger
 
