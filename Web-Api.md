@@ -57,7 +57,7 @@ http://nodex.azurewebsites.net/api/fitbit/summaries
 
 ## Swagger
 
-Install Swagger using the Package Management Console
+Install Swagger using the Package Manager Console
 
 ```
 PM> Install-Package Swashbuckle
