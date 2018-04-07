@@ -111,4 +111,7 @@ Some already fixed following such convention are:
 
 ---
 
-See also: https://trello.com/c/sADUMklB/84-individual-or-incomplete-songs
+### Notes  
+
+* From the ~422 songs in JMusic, I should only keep 20% or so of them. That gives us about 80 songs to keep.
+* See also: https://trello.com/c/sADUMklB/84-individual-or-incomplete-songs
