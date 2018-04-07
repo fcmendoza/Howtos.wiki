@@ -20,12 +20,11 @@ Example:
 
 ```
 A Perfect Circle - Mer De Noms  
-Aesma Daeva - The Eros of Frigid Beauty  
 Disturbed - The Sickness  
 ```
  
 If we have more than one disk for a given artist then:  
-Create a folder for such artist then put its albums inside it following the previous convention.  
+Create a folder for such artist then put its albums inside of it, following the previous convention.  
 
 Example:  
 
