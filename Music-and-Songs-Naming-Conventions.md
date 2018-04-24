@@ -55,3 +55,11 @@ And if the songs are already named following the conventions as when we have mor
 ```
 Hoobastank - Every Man For Himself - 03 Moving Forward.mp3
 ```
+
+----
+
+## References
+
+* Discogs https://www.discogs.com/Yuji-Toriyama-%E9%A0%88%E5%8E%9F%E7%9B%B4%E5%8F%B2-Tetsuya-Komuro-Alph-Lyla-BIG-LIFE-Ryoko-Shinohara-With-Tkomuro-Street-Fig/release/8036839
+
+![image](https://user-images.githubusercontent.com/904058/39212489-7cca5efe-47d4-11e8-9227-36988128db9e.png)
