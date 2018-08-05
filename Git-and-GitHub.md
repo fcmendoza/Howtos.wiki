@@ -50,3 +50,41 @@ $ git push -u origin master
 ```
 
 Enjoy!
+
+PD: if you want to check the git/repo configuration created after running all of those commands run the following to see what got set up.
+
+```bash
+$ git config --list --show-origin | grep git/config
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=true
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	core.ignorecase=true
+file:.git/config	core.precomposeunicode=true
+file:.git/config	remote.origin.url=https://github.com/fcmendoza/gopher.git # remote called 'origin' pointing to GitHub's repo
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	branch.master.remote=origin
+file:.git/config	branch.master.merge=refs/heads/master
+```
+
+Or
+
+```bash
+$ cat .git/config
+```
+
+```ini
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+	precomposeunicode = true
+[remote "origin"]
+	url = https://github.com/fcmendoza/gopher.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "master"]
+	remote = origin
+	merge = refs/heads/master
+```
