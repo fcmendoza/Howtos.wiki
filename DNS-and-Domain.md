@@ -1,3 +1,39 @@
+## Move or Host Domain in Route53
+
+Tecnically speaking it seems it should be "How to forward a domain that is currently registered (in a registar like GoDaddy) to Route53".
+
+What we're going to do here is link a custom domain like coolsite.com registerd in GoDaddy to an S3 bucket.
+
+In GoDaddy go to My Domains page, e.g.: https://dcc.godaddy.com/domains/?refresh=true
+
+In AWS go to Route53 and go to *DNS Management*. -- By the way this is the short description of what we do under DNS Management:
+
+>If you already have a domain name, such as example.com, Route 53 can tell the Domain Name System (DNS) where on the Internet to find web servers, mail servers, and other resources for your domain. 
+
+> Amazon Route 53 is an authoritative Domain Name System (DNS) service. DNS is the system that translates human-readable domain names (example.com) into IP addresses (192.0.2.0). With authoritative name servers in data centers all over the world, Route 53 is reliable, scalable, and fast.
+
+Create a Hosted Zone. In the Hosted Zone create a Record Set and name it the same as your doman name. e.g.: coolsite.com. Then copy the .com value from the list under the NS entry (it will look something like ns-484.awsdns-60.com).
+
+Back in to GoDaddy's My Domain page, go to DNS Management for the domain name in question (e.g.: https://dcc.godaddy.com/manage/COLLSITE.COM/dns) and change the Nameservers with the one from Route 53.
+
+---
+
+## Apendix A - Current Nameservers used by GoDaddy
+
+Currently this is at the bottom of the page in _My Domains_ -> _DNS Managment_ (e.g.: https://dcc.godaddy.com/manage/COOLSITE.COM/dns)
+```
+Last updated 1/2/2014 10:30 AM
+Using default nameservers 
+
+Nameserver
+ns05.domaincontrol.com
+ns06.domaincontrol.com
+```
+
+## Old Stuff
+
+This is from previous work done for Azure and GoDaddy
+
 ### Domain Names. DNS, CNAME, etc Stuff ###
 
 * [How to Forward a GoDaddy Domain to Azure](http://candordeveloper.com/2013/04/16/how-to-forward-a-godaddy-domain-to-azure/)
@@ -50,4 +86,3 @@ StackOverflow: Is it possible to make an ASP.NET MVC route based on a subdomain?
 
 * [Custom Host Headers IIS Express](http://stackoverflow.com/questions/5338184/is-it-possible-to-use-custom-host-headers-bindings-with-iis7-express)
 StackOverflow: Is it possible to use custom host headers / bindings with IIS7 Express?
-
