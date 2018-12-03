@@ -4,17 +4,38 @@ Tecnically speaking it seems it should be "How to forward a domain that is curre
 
 What we're going to do here is link a custom domain like coolsite.com registerd in GoDaddy to an S3 bucket.
 
-In GoDaddy go to My Domains page, e.g.: https://dcc.godaddy.com/domains/?refresh=true
+This youtube video was very helpful: https://www.youtube.com/watch?v=L7kqlkvllv0
 
-In AWS go to Route53 and go to *DNS Management*. -- By the way this is the short description of what we do under DNS Management:
+### Create S3 Bucket
+
+Create a www.coolsite.com bucket in S3 -- that is, `www.` and the domain name `coolsite.com` in this case.
+
+Make sure the bucket is enabled for _Static website hosting_ and that it can be accessed ok. E.g.: http://www.coolsite.com.s3-website-us-west-1.amazonaws.com should work.
+
+### Route 53 Setup
+
+In AWS go to Route 53 and then to *DNS Management*. -- By the way this is the short description of what we do under DNS Management:
 
 >If you already have a domain name, such as example.com, Route 53 can tell the Domain Name System (DNS) where on the Internet to find web servers, mail servers, and other resources for your domain. 
 
 > Amazon Route 53 is an authoritative Domain Name System (DNS) service. DNS is the system that translates human-readable domain names (example.com) into IP addresses (192.0.2.0). With authoritative name servers in data centers all over the world, Route 53 is reliable, scalable, and fast.
 
-Create a Hosted Zone. In the Hosted Zone create a Record Set and name it the same as your doman name. e.g.: coolsite.com. Then copy the .com value from the list under the NS entry (it will look something like ns-484.awsdns-60.com).
+Create a Hosted Zone and set the _Domain Name_ as `coolsite.com`. Then make a note of the .com and .org values from the list under the NS entry (it will look something like ns-484.awsdns-60.com and ns-1440.awsdns-52.org).
 
-Back in to GoDaddy's My Domain page, go to DNS Management for the domain name in question (e.g.: https://dcc.godaddy.com/manage/COLLSITE.COM/dns) and change the Nameservers with the one from Route 53.
+Create a Record Set
+
+1. Click on Create Record Set button
+2. Set `www` for Name. Type must be `A - IPv4 address`
+3. Choose `Yes` for Alias
+4. In the Alias Target drop-down the `www.coolsite.com` bucket should be listed. Choose that one.
+
+### GoDaddy Setup
+
+In GoDaddy go to My Domains page, e.g.: https://dcc.godaddy.com/domains/?refresh=true
+
+Then go to _DNS Management_ for the domain name in question (e.g.: https://dcc.godaddy.com/manage/COLLSITE.COM/dns) and change the Nameservers with the ones from Route 53. This will effectively make Route 53 the new DNS manager for `coolsite.com` and the next time you load the _DNS Management_ page you'll see the following message under _Records_"
+
+>We can't display your DNS information because your nameservers aren't managed by us.
 
 ---
 
