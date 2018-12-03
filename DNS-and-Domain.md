@@ -37,7 +37,7 @@ Then go to _DNS Management_ for the domain name in question (e.g.: https://dcc.g
 
 >We can't display your DNS information because your nameservers aren't managed by us.
 
----
+![DNS Management](https://user-images.githubusercontent.com/904058/49349306-e1c5de80-f65e-11e8-83ca-80e3d4dd25d5.png)
 
 ## Apendix A - Current Nameservers used by GoDaddy
 
