@@ -1,3 +1,50 @@
+## GitHub New Repo
+
+From: [Adding an existing project to GitHub using the command line](https://help.github.com/en/github/importing-your-projects-to-github/adding-an-existing-project-to-github-using-the-command-line)
+
+1. Create a new repository on GitHub. To avoid errors, do not initialize the new repository with README, license, or gitignore files. You can add these files after your project has been pushed to GitHub.
+
+2. Open Terminal.
+
+3. Change the current working directory to your local project.
+
+4. Initialize the local directory as a Git repository.
+
+```sh
+$ git init
+```
+
+5. Add the files in your new local repository. This stages them for the first commit.
+
+```sh
+$ git add .
+```
+
+6. Commit the files that you've staged in your local repository.
+
+```sh
+$ git commit -m "First commit"
+```
+
+7. At the top of your GitHub repository's Quick Setup page, click  to copy the remote repository URL.
+
+8. In Terminal, add the URL for the remote repository where your local repository will be pushed.
+
+```sh
+$ git remote add origin git@github.com:fcmendoza/quizapp.git
+# Sets the new remote
+$ git remote -v
+# Verifies the new remote URL
+```
+
+9. Push the changes in your local repository to GitHub.
+
+```sh
+$ git push -u origin master
+```
+
+---
+
 To get a remote repository of yours to a local directory run the following:
 
 ```
