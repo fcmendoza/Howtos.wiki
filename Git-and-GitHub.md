@@ -32,9 +32,7 @@ $ git commit -m "First commit"
 
 ```sh
 $ git remote add origin git@github.com:fcmendoza/quizapp.git
-# Sets the new remote
 $ git remote -v
-# Verifies the new remote URL
 ```
 
 9. Push the changes in your local repository to GitHub.
@@ -44,6 +42,8 @@ $ git push -u origin master
 ```
 
 ---
+
+## Get (Clone) a Repository
 
 To get a remote repository of yours to a local directory run the following:
 
