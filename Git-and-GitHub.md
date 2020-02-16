@@ -8,6 +8,11 @@ From: [Adding an existing project to GitHub using the command line](https://help
 
 3. Change the current working directory to your local project.
 
+```
+$ mkdir quizapp
+$ cd quizapp/
+```
+
 4. Initialize the local directory as a Git repository.
 
 ```sh
