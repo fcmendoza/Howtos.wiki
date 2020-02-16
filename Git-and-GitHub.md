@@ -41,8 +41,6 @@ $ git remote -v
 $ git push -u origin master
 ```
 
----
-
 ## Get (Clone) a Repository
 
 To get a remote repository of yours to a local directory run the following:
