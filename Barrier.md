@@ -1,6 +1,14 @@
-## Set up Barrier in secondary computer - Windows
+## Prerequisites
 
-Prerequisite: make sure both computers are on the same Wi-fi network.
+The following video on YouTube is useful: 
+* Name: Barrier KVM is an open source software for sharing your mouse and keyboard with multiple machines.
+* Url: https://www.youtube.com/watch?v=qpf2VbsGPfA
+
+Make sure both computers are on the same Wi-fi network.
+
+---
+
+## Steps to setup Barrier on secondary computer (Windows)
 
 #. Stop Barrier on the server machine.
 
@@ -24,4 +32,4 @@ Prerequisite: make sure both computers are on the same Wi-fi network.
 
 #. Click the Reload button on the server machine.
 
-# Click the Reload button on the client machine.
+#. Click the Reload button on the client machine.
