@@ -33,3 +33,5 @@ Make sure both computers are on the same Wi-fi network.
 #. Click the Reload button on the server machine.
 
 #. Click the Reload button on the client machine.
+
+Ideally that's all that is needed. I followed those steps in a new Windows laptop and that worked.
