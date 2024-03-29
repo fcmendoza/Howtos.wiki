@@ -35,3 +35,81 @@ Make sure both computers are on the same Wi-fi network.
 #. Click the Reload button on the client machine.
 
 Ideally that's all that is needed. I followed those steps in a new Windows laptop and that worked.
+
+## Barrier as a Host on a Windows machine (using Terminals with GitForWindows (GitBash) installed
+
+If ` ~/AppData/Local/Barrier/SSL/Barrier.pem` does not exist then you'll need to create it 
+
+```sh
+fma ~/AppData/Local/Barrier $ cd ~/AppData/Local/Barrier/SSL/
+fma ~/AppData/Local/Barrier/SSL $
+fma ~/AppData/Local/Barrier/SSL $
+fma ~/AppData/Local/Barrier/SSL $ openssl req -x509 -nodes -days 365 -subj //CN=Barrier -newkey rsa:2048 -keyout Barrier.pem -out Barrier.pem
+fma ~/AppData/Local/Barrier/SSL $
+fma ~/AppData/Local/Barrier/SSL $ mkdir Fingerprints
+fma ~/AppData/Local/Barrier/SSL $ 
+fma ~/AppData/Local/Barrier/SSL $ openssl x509 -fingerprint -sha1 -noout -in Barrier.pem > Fingerprints/Local.txt
+fma ~/AppData/Local/Barrier/SSL $ 
+fma ~/AppData/Local/Barrier/SSL $ 
+```
+
+You might get the following message when starting Barrier as a host
+
+```
+barriers.exe: no configuration available
+```
+
+Then save the configuration to `C:/Program Files/Barrier/bconfig.sgc`
+
+Such .config file looks like the following:
+
+```
+section: screens
+	LAPTOP-OJ87DD9J:
+		halfDuplexCapsLock = false
+		halfDuplexNumLock = false
+		halfDuplexScrollLock = false
+		xtestIsXineramaUnaware = false
+		preserveFocus = false
+		switchCorners = none 
+		switchCornerSize = 0
+	JAMESs-Air:
+		halfDuplexCapsLock = false
+		halfDuplexNumLock = false
+		halfDuplexScrollLock = false
+		xtestIsXineramaUnaware = false
+		preserveFocus = false
+		switchCorners = none 
+		switchCornerSize = 0
+	G986532-W10:
+		halfDuplexCapsLock = false
+		halfDuplexNumLock = false
+		halfDuplexScrollLock = false
+		xtestIsXineramaUnaware = false
+		preserveFocus = false
+		switchCorners = none 
+		switchCornerSize = 0
+end
+
+section: aliases
+end
+
+section: links
+	LAPTOP-OJ87DD9J:
+		right = FERNANDOs-Air
+	JAMEs-Air:
+		right = F863665-W10
+		left = LAPTOP-5IF4DCJ9
+	G986532-W10:
+		left = FERNANDOs-Air
+end
+
+section: options
+	relativeMouseMoves = false
+	screenSaverSync = true
+	win32KeepForeground = false
+	clipboardSharing = true
+	switchCorners = none 
+	switchCornerSize = 0
+end
+```
