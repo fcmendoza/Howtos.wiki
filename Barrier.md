@@ -36,9 +36,11 @@ Make sure both computers are on the same Wi-fi network.
 
 Ideally that's all that is needed. I followed those steps in a new Windows laptop and that worked.
 
+---
+
 ## Barrier as a Host on a Windows machine (using Terminals with GitForWindows (GitBash) installed
 
-If ` ~/AppData/Local/Barrier/SSL/Barrier.pem` does not exist then you'll need to create it 
+If `~/AppData/Local/Barrier/SSL/Barrier.pem` does not exist then you'll need to create it 
 
 ```sh
 fma ~/AppData/Local/Barrier $ cd ~/AppData/Local/Barrier/SSL/
